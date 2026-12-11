@@ -1,0 +1,6 @@
+{
+  "name": "EKDS Nouvelle — Entreprise Koné Daouda Soukpafolo Nouvelle",
+  "description": "Entreprise ivoirienne de Bâtiment, Travaux Publics, Électricité et Adduction d'Eau Potable depuis 1997. Siège social à Korhogo, Direction Générale à Abidjan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
