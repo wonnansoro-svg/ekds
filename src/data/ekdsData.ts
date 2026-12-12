@@ -45,6 +45,12 @@ export const IMAGES = {
   materiel: '/src/assets/images/qualite_materiel_btp_1797030818466.jpg',
 } as const;
 
+/**
+ * Adresse qui reçoit les demandes de devis envoyées depuis le formulaire Contacts
+ * (via FormSubmit). Adresse de test : à remplacer par l'adresse définitive de l'entreprise.
+ */
+export const QUOTE_RECIPIENT_EMAIL = 'wonnansoroleader@gmail.com';
+
 export const COMPANY_INFO = {
   shortName: 'EKDS Nouvelle',
   fullName: 'Entreprise Koné Daouda Soukpafolo Nouvelle',
@@ -484,8 +490,8 @@ export const OFFICES: OfficeLocation[] = [
     city: 'KORHOGO',
     district: 'Korhogo Commerce',
     addressLines: ['Korhogo Commerce, près de la SGBCI', 'BP 193 Korhogo', 'Côte d’Ivoire'],
-    phone: '(225) 36 86 05 89',
-    fax: '(225) 36 86 19 32',
+    phone: '(225) 27 36 86 05 89',
+    fax: '(225) 27 36 86 19 32',
     hours: 'Lun – Ven : 08h00 – 17h30',
   },
   {
@@ -498,7 +504,7 @@ export const OFFICES: OfficeLocation[] = [
       'Lot 1824, 3ème Tranche',
       '03 BP 325 Abidjan 03',
     ],
-    phone: '(225) 22 01 72 00',
+    phone: '(225) 27 22 01 72 00',
     hours: 'Lun – Ven : 08h00 – 17h30',
   },
   {
@@ -507,8 +513,8 @@ export const OFFICES: OfficeLocation[] = [
     city: 'ABIDJAN — TREICHVILLE',
     district: 'Rue 10 Avenue 10',
     addressLines: ['Treichville, Rue 10 Avenue 10', 'Lot 247B', 'Abidjan, Côte d’Ivoire'],
-    phone: '(225) 21 24 10 40',
-    fax: '(225) 21 24 10 54',
+    phone: '(225) 27 21 24 10 40',
+    fax: '(225) 27 21 24 10 54',
     hours: 'Lun – Ven : 08h00 – 17h30',
   },
 ];

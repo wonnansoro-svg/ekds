@@ -9,7 +9,7 @@ import {
   Printer,
   Send,
 } from 'lucide-react';
-import { COMPANY_INFO, OFFICES, ProjectItem } from '../data/ekdsData';
+import { COMPANY_INFO, OFFICES, ProjectItem, QUOTE_RECIPIENT_EMAIL } from '../data/ekdsData';
 import { TransactionReceiptCard } from './TransactionReceiptCard';
 
 interface ContactViewProps {
@@ -58,6 +58,8 @@ export function ContactView({
     snapshot: FormState;
   } | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [sendState, setSendState] = useState<'idle' | 'sending' | 'error'>('idle');
+  const [sendError, setSendError] = useState<string | null>(null);
 
 
   useEffect(() => {
@@ -108,9 +110,11 @@ export function ContactView({
     if (!form.email.trim() || !emailRegex.test(form.email.trim())) {
       next.email = 'Veuillez saisir une adresse courriel valide.';
     }
-    const digits = form.phone.replace(/[^\d+]/g, '');
-    if (!digits || digits.length < 8) {
-      next.phone = 'Veuillez saisir un numéro de téléphone valide (min. 8 chiffres).';
+    // Numéros ivoiriens à 10 chiffres ; l'indicatif 225 (ou +225) est accepté devant.
+    let digits = form.phone.replace(/\D/g, '');
+    if (digits.length === 13 && digits.startsWith('225')) digits = digits.slice(3);
+    if (digits.length !== 10) {
+      next.phone = 'Le numéro doit comporter 10 chiffres (ex. : 07 00 00 00 00).';
     }
     if (!form.subject.trim() || form.subject.trim().length < 4) {
       next.subject = 'Veuillez préciser l’objet de votre demande.';
@@ -121,22 +125,55 @@ export function ContactView({
     return next;
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const validationErrors = validate();
     setErrors(validationErrors);
 
-    if (Object.keys(validationErrors).length > 0) {
+    if (Object.keys(validationErrors).length > 0 || sendState === 'sending') {
       return;
     }
 
     const randomCode = Math.floor(1000 + Math.random() * 9000);
     const ref = `EKDS-${new Date().getFullYear()}-${randomCode}`;
-    setSubmittedData({
-      ref,
-      timestamp: formatTimestamp(),
-      snapshot: { ...form },
-    });
+    const timestamp = formatTimestamp();
+
+    setSendState('sending');
+    setSendError(null);
+    try {
+      // FormSubmit transmet le contenu par courriel à QUOTE_RECIPIENT_EMAIL.
+      const res = await fetch(`https://formsubmit.co/ajax/${QUOTE_RECIPIENT_EMAIL}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: `Demande de devis ${ref} — ${form.subject}`,
+          _template: 'table',
+          _captcha: 'false',
+          _replyto: form.email,
+          'Référence': ref,
+          'Date': timestamp,
+          'Nom et prénom': form.fullName,
+          'Entreprise / Institution': form.organization || 'Particulier / Maître d’ouvrage',
+          'Courriel': form.email,
+          'Téléphone': form.phone,
+          'Bureau destinataire': form.office,
+          'Pôle d’activité': form.sector,
+          'Objet': form.subject,
+          'Message': form.message,
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
+      if (!res.ok || String(data.success) !== 'true') {
+        throw new Error(data.message || `Erreur ${res.status}`);
+      }
+    } catch (err) {
+      setSendState('error');
+      setSendError(err instanceof Error ? err.message : String(err));
+      return;
+    }
+
+    setSendState('idle');
+    setSubmittedData({ ref, timestamp, snapshot: { ...form } });
     if (onClearPreselectedProject) {
       onClearPreselectedProject();
     }
@@ -157,7 +194,7 @@ export function ContactView({
     });
   };
 
-  const mailtoHref = `mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(
+  const mailtoHref = `mailto:${QUOTE_RECIPIENT_EMAIL}?subject=${encodeURIComponent(
     form.subject || 'Contact EKDS Nouvelle'
   )}&body=${encodeURIComponent(
     `Nom : ${form.fullName}\nOrganisation : ${form.organization || '-'}\nTéléphone : ${form.phone}\nBureau souhaité : ${form.office}\nPôle : ${form.sector}\n\n${form.message}`
@@ -346,19 +383,19 @@ export function ContactView({
                     <div className="pt-3 flex justify-between gap-4">
                       <dt className="text-slate-500">Siège Korhogo</dt>
                       <dd className="font-mono text-slate-900 tabular-nums">
-                        (225) 36 86 05 89
+                        {OFFICES[0].phone}
                       </dd>
                     </div>
                     <div className="pt-3 flex justify-between gap-4">
                       <dt className="text-slate-500">Direction Cocody</dt>
                       <dd className="font-mono text-slate-900 tabular-nums">
-                        (225) 22 01 72 00
+                        {OFFICES[1].phone}
                       </dd>
                     </div>
                     <div className="pt-3 flex justify-between gap-4">
                       <dt className="text-slate-500">Treichville</dt>
                       <dd className="font-mono text-slate-900 tabular-nums">
-                        (225) 21 24 10 40
+                        {OFFICES[2].phone}
                       </dd>
                     </div>
                   </dl>
@@ -381,7 +418,7 @@ export function ContactView({
                         },
                       ]}
                       detailRows={[
-                        { label: 'Statut', value: 'Enregistré', isStatus: true },
+                        { label: "Statut", value: "Envoyé", isStatus: true },
                         { label: 'Date et heure', value: submittedData.timestamp },
                         { label: 'Référence dossier', value: submittedData.ref, isMono: true },
                         { label: 'Courriel', value: submittedData.snapshot.email },
@@ -392,17 +429,10 @@ export function ContactView({
                         { label: 'Objet', value: submittedData.snapshot.subject },
                         { label: 'Message', value: submittedData.snapshot.message },
                       ]}
-                      footerNote={`Transmission directe à ${COMPANY_INFO.email}`}
+                      footerNote={`Demande envoyée par courriel à ${QUOTE_RECIPIENT_EMAIL}`}
                     />
 
                     <div className="flex flex-wrap items-center justify-center gap-3">
-                      <a
-                        href={mailtoHref}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold bg-amber-600 text-white rounded-md hover:bg-amber-500 transition-colors"
-                      >
-                        <Mail className="w-4 h-4" aria-hidden="true" />
-                        Envoyer par courriel ({COMPANY_INFO.email})
-                      </a>
                       <button
                         type="button"
                         onClick={handleReset}
@@ -639,12 +669,31 @@ export function ContactView({
                       </p>
                       <button
                         type="submit"
-                        className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold bg-slate-900 text-white rounded-md hover:bg-amber-600 transition-colors whitespace-nowrap shrink-0"
+                        disabled={sendState === 'sending'}
+                        className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold bg-slate-900 text-white rounded-md hover:bg-amber-600 transition-colors whitespace-nowrap shrink-0 disabled:cursor-wait disabled:opacity-70"
                       >
                         <Send className="w-4 h-4" aria-hidden="true" />
-                        Envoyer la demande
+                        {sendState === 'sending' ? 'Envoi en cours…' : 'Envoyer la demande'}
                       </button>
                     </div>
+
+                    {sendState === 'error' && (
+                      <div role="alert" className="rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+                        <p className="flex items-start gap-2 font-semibold">
+                          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                          La demande n’a pas pu être envoyée.
+                        </p>
+                        {sendError && <p className="mt-1 pl-6 text-red-700">{sendError}</p>}
+                        <p className="mt-2 pl-6">
+                          Réessayez dans un instant, ou{' '}
+                          <a href={mailtoHref} className="inline-flex items-center gap-1 font-semibold underline underline-offset-2">
+                            <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                            envoyez-la depuis votre messagerie
+                          </a>
+                          .
+                        </p>
+                      </div>
+                    )}
                   </form>
                 )}
               </div>
