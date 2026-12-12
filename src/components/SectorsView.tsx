@@ -90,7 +90,7 @@ export function SectorsView({
       {/* Main Sector Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
         {/* Sector Overview Split */}
-        <section className="bg-white border border-slate-200 rounded-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+        <section className="card overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
           <div className="lg:col-span-5 min-h-[240px] bg-slate-900">
             <SafeImage
               src={currentMeta.image}
@@ -173,7 +173,7 @@ export function SectorsView({
                 key={project.id}
                 type="button"
                 onClick={() => onSelectProject(project)}
-                className="group text-left bg-white border border-slate-200 rounded-lg overflow-hidden hover:border-slate-300 transition-colors flex flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+                className="group text-left card card-hover overflow-hidden flex flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
               >
                 <div className="aspect-[4/3] w-full bg-slate-900 overflow-hidden">
                   <SafeImage

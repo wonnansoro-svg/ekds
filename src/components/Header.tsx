@@ -25,7 +25,7 @@ export function Header({ activePage, onNavigate }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 bg-white border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[76px] flex items-center justify-between gap-8">
         {/* Zone 1: Single-line brand wordmark */}
         <button
           type="button"
@@ -36,11 +36,11 @@ export function Header({ activePage, onNavigate }: HeaderProps) {
             src={LOGO_SRC}
             alt=""
             aria-hidden="true"
-            width={61}
-            height={48}
-            className="h-12 w-auto shrink-0 mix-blend-multiply"
+            width={76}
+            height={60}
+            className="h-[60px] w-auto shrink-0 mix-blend-multiply"
           />
-          <span className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0">
+          <span className="font-display text-xl font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0">
             EKDS <span className="text-ekds-green">Nouvelle</span>
           </span>
         </button>

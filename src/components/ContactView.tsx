@@ -458,7 +458,7 @@ export function ContactView({
                   Vous préparez un dossier d’appel d’offres, un projet de construction, de voirie, d’électrification ou d’adduction d’eau potable ? Précisez votre besoin et le bureau de votre choix.
                 </p>
 
-                <div className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
+                <div className="card p-6 space-y-4">
                   <h3 className="font-display text-base font-bold text-slate-900">
                     Coordonnées officielles centralisées
                   </h3>
@@ -540,7 +540,7 @@ export function ContactView({
                   <form
                     onSubmit={handleSubmit}
                     noValidate
-                    className="bg-white border border-slate-200 rounded-lg p-6 sm:p-8 space-y-5"
+                    className="card p-6 sm:p-8 space-y-5"
                   >
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div>
@@ -776,7 +776,7 @@ export function ContactView({
           ) : (
             /* Wave Receipt & Payment Design Tab */
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-              <div className="lg:col-span-6 bg-white border border-slate-200 rounded-lg p-6 sm:p-8 space-y-5">
+              <div className="lg:col-span-6 card p-6 sm:p-8 space-y-5">
                 <div>
                   <h3 className="font-display text-xl font-bold text-slate-900">
                     Éditer un reçu de règlement Wave

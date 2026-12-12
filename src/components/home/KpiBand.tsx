@@ -44,7 +44,7 @@ export function KpiBand() {
                 <Counter value={k.value} from={k.from ?? 0} pad={k.pad} suffix={k.suffix} />
               </p>
               <p className="mt-3 text-sm font-semibold text-[#0B2E1A]">{k.label}</p>
-              <p className="mt-1 text-xs text-slate-500">{k.sub}</p>
+              <p className="mt-1 text-xs text-slate-600">{k.sub}</p>
             </Reveal>
           ))}
         </div>

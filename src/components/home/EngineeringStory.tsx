@@ -99,7 +99,7 @@ function DraftPanel({ ouvrage }: { ouvrage: Ouvrage }) {
 
   return (
     <div className="relative flex flex-col overflow-hidden rounded-lg border border-slate-300 bg-white shadow-[0_1px_0_#0B2E1A0D,0_24px_48px_-24px_#0B2E1A40]">
-      <div className="flex items-center justify-between border-b border-slate-200 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">
+      <div className="flex items-center justify-between border-b border-slate-200 px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-600">
         <span>Planche {ouvrage.plate}/04 · {ouvrage.kind}</span>
         <span className="hidden sm:inline">Schéma de principe</span>
       </div>
@@ -140,10 +140,10 @@ function DraftPanel({ ouvrage }: { ouvrage: Ouvrage }) {
               <p className="text-sm font-semibold text-[#0B2E1A]">
                 <span className="font-mono text-[#E8631A]">{current.n}</span> — {current.label}
               </p>
-              <p className="mt-0.5 text-xs leading-relaxed text-slate-600">{current.detail}</p>
+              <p className="mt-0.5 text-xs leading-relaxed text-slate-700">{current.detail}</p>
             </motion.div>
           ) : (
-            <motion.p key="hint" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="pt-2 text-xs text-slate-500">
+            <motion.p key="hint" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="pt-2 text-xs text-slate-600">
               Touchez ou survolez les repères <span className="font-mono text-[#0B2E1A]">01 · 02 · 03</span> pour lire le détail technique.
             </motion.p>
           )}
@@ -178,13 +178,13 @@ function Step({
         transition={{ duration: 0.4 }}
         className="max-lg:!opacity-100"
       >
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#E8631A]">
+        <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#E8631A]">
           Planche {ouvrage.plate} · {ouvrage.place}
         </p>
         <h3 className="mt-3 font-display text-[clamp(2rem,4vw,3.25rem)] font-extrabold leading-[0.95] tracking-tight text-[#0B2E1A]">
           {ouvrage.title}
         </h3>
-        <p className="mt-4 max-w-md text-base leading-relaxed text-slate-600">{ouvrage.lead}</p>
+        <p className="mt-4 max-w-md text-base leading-relaxed text-slate-700">{ouvrage.lead}</p>
 
         <div className="mt-6 lg:hidden">
           <DraftPanel ouvrage={ouvrage} />
@@ -224,12 +224,12 @@ export function EngineeringStory({ onSelectProject }: { onSelectProject: (p: Pro
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-[#E8631A]">Scrollytelling technique</p>
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#E8631A]">Scrollytelling technique</p>
             <h2 className="mt-4 font-display text-[clamp(2.5rem,6.5vw,5.5rem)] font-extrabold leading-[0.9] tracking-[-0.03em] text-[#0B2E1A]">
-              <MaskLines lines={['L’ingénierie EKDS', <span key="d" className="text-slate-400">en détail.</span>]} />
+              <MaskLines lines={['L’ingénierie EKDS', <span key="d" className="text-ekds-green">en détail.</span>]} />
             </h2>
           </div>
-          <p className="max-w-sm text-sm leading-relaxed text-slate-600 lg:col-span-4">
+          <p className="max-w-sm text-sm leading-relaxed text-slate-700 lg:col-span-4">
             Coupes et schémas de principe de quatre de nos ouvrages. Faites défiler : chaque planche se dessine, et ses repères numérotés s’ouvrent au toucher.
           </p>
         </div>

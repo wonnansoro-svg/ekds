@@ -9,6 +9,13 @@
   --color-ekds-green: #1F8B3B;   /* anneau et lettrage du logo */
   --color-ekds-orange: #E8631A;  /* carte de la Côte d'Ivoire */
   --color-ekds-ink: #0B2E1A;     /* vert profond pour les fonds sombres */
+  --color-ekds-green-light: #6BCB7F; /* vert lisible sur fond sombre */
+
+  /* Petits textes un cran plus grands pour la lisibilité */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.55;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.65;
   --color-ekds-paper: #F7F9F5;   /* blanc légèrement teinté */
 
   /* « amber » = orange du logo (utilisé par toutes les pages) */
@@ -52,6 +59,32 @@
 
 html, body {
   overflow-x: clip;
+}
+
+/* Carte EKDS : fond blanc, bordure fine, ombre portée verte douce */
+@utility card {
+  background-color: #ffffff;
+  border: 1px solid var(--color-slate-200);
+  border-radius: 0.875rem;
+  box-shadow:
+    0 1px 2px rgb(11 46 26 / 0.06),
+    0 16px 36px -16px rgb(11 46 26 / 0.24);
+}
+
+/* Survol : la carte se soulève et prend un liseré orange.
+   `translate` (et non `transform`) pour cohabiter avec les animations Motion. */
+@utility card-hover {
+  transition:
+    translate 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+  &:hover {
+    translate: 0 -6px;
+    border-color: var(--color-ekds-orange);
+    box-shadow:
+      0 2px 4px rgb(11 46 26 / 0.08),
+      0 30px 50px -20px rgb(11 46 26 / 0.38);
+  }
 }
 
 @layer base {

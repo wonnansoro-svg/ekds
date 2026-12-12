@@ -64,7 +64,7 @@ export function NationalReach({ onSelectProject }: NationalReachProps) {
           <h2 className="font-display text-[clamp(2.5rem,6.5vw,5.5rem)] font-extrabold leading-[0.9] tracking-[-0.03em] lg:col-span-8">
             <MaskLines lines={['Rayonnement', <span key="n" className="text-[#E8631A]">national.</span>]} />
           </h2>
-          <p className="max-w-sm text-sm leading-relaxed text-slate-400 lg:col-span-4">
+          <p className="max-w-sm text-sm leading-relaxed text-slate-300 lg:col-span-4">
             Côte d’Ivoire — sélectionnez une localité pour afficher les ouvrages livrés par EKDS Nouvelle, depuis notre siège de Korhogo.
           </p>
         </div>
@@ -72,7 +72,7 @@ export function NationalReach({ onSelectProject }: NationalReachProps) {
         <div className="mt-12 grid gap-6 lg:grid-cols-12">
           {/* Carte stylisée */}
           <div className="relative overflow-hidden rounded-lg border border-slate-800 bg-slate-950/60 p-4 lg:col-span-6">
-            <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">
+            <div className="flex items-center justify-between font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">
               <span>Côte d’Ivoire · Réseau de chantiers</span>
               <span className="text-amber-500">● Live</span>
             </div>
@@ -159,9 +159,9 @@ export function NationalReach({ onSelectProject }: NationalReachProps) {
                       x={x + c.label.dx}
                       y={y + c.label.dy}
                       textAnchor={c.label.anchor}
-                      fontSize={selected ? 12 : 10}
+                      fontSize={selected ? 14 : 11.5}
                       fontWeight={selected ? 700 : 500}
-                      fill={selected ? '#F7F9F5' : '#8FA294'}
+                      fill={selected ? "#F7F9F5" : "#BCCABF"}
                       fontFamily="DM Sans, sans-serif"
                     >
                       {c.name}
@@ -191,19 +191,19 @@ export function NationalReach({ onSelectProject }: NationalReachProps) {
             </div>
 
             <div className="mt-6 border-t border-slate-800 pt-5" aria-live="polite">
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">Localité</p>
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">Localité</p>
               <SplitFlap text={city.name} length={12} className="mt-2" cellClassName="h-9 w-[1.3rem] text-base sm:h-11 sm:w-8 sm:text-xl" />
               {city.role && <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-amber-500">{city.role}</p>}
 
               <div className="mt-6 grid grid-cols-2 gap-4">
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">Projets livrés</p>
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">Projets livrés</p>
                   <p className="mt-1 font-display text-6xl font-extrabold leading-none text-[#F7F9F5]">
                     <Counter value={projects.length} pad={2} duration={0.9} />
                   </p>
                 </div>
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">Pôles mobilisés</p>
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">Pôles mobilisés</p>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {poles.map((s) => (
                       <motion.span

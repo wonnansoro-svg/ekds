@@ -28,7 +28,7 @@ export function Hero({ go }: HeroProps) {
   return (
     <section
       ref={ref}
-      className="relative isolate flex min-h-[600px] h-[calc(100svh-4rem)] flex-col overflow-hidden bg-[#0B2E1A] text-[#F7F9F5]"
+      className="relative isolate flex min-h-[600px] h-[calc(100svh-76px)] flex-col overflow-hidden bg-[#0B2E1A] text-[#F7F9F5]"
     >
       {/* Image en parallaxe */}
       <motion.div className="absolute inset-0 -z-10 will-change-transform" style={{ y: imgY, scale: imgScale }}>
@@ -36,10 +36,12 @@ export function Hero({ go }: HeroProps) {
           src={IMAGES.hero}
           alt="Ouvrage d'art et voirie réalisés par EKDS Nouvelle en Côte d'Ivoire"
           fallbackTitle="EKDS Nouvelle — BTP Côte d'Ivoire"
-          className="h-full w-full object-cover opacity-50"
+          className="h-full w-full object-cover opacity-90"
         />
       </motion.div>
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0B2E1A] via-[#0B2E1A]/70 to-[#0B2E1A]/30" />
+      {/* Voile côté texte seulement : la photo reste lisible à droite */}
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0B2E1A]/95 via-[#0B2E1A]/65 to-[#0B2E1A]/10" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0B2E1A] via-[#0B2E1A]/20 to-transparent" />
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 opacity-[0.07] [background-image:linear-gradient(#F7F9F5_1px,transparent_1px),linear-gradient(90deg,#F7F9F5_1px,transparent_1px)] [background-size:64px_64px]"
@@ -49,7 +51,7 @@ export function Hero({ go }: HeroProps) {
         style={{ y: textY, opacity: textOpacity }}
         className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-4 pb-10 pt-16 sm:px-6 lg:px-8 lg:pb-14"
       >
-        <motion.p {...fadeUp(0.05)} className="font-mono text-[11px] uppercase tracking-[0.25em] text-amber-500 sm:text-xs">
+        <motion.p {...fadeUp(0.05)} className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-amber-500 sm:text-xs">
           EKDS Nouvelle · SAU · Bâtisseur ivoirien depuis 1997
         </motion.p>
 

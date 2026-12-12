@@ -93,7 +93,7 @@ export function AboutView({ mode, onNavigate }: AboutViewProps) {
               </div>
             </Reveal>
 
-            <Reveal delay={0.1} x={40} y={0} className="lg:col-span-5 bg-white border border-slate-200 rounded-lg p-6 divide-y divide-slate-200">
+            <Reveal delay={0.1} x={40} y={0} className="lg:col-span-5 card p-6 divide-y divide-slate-200">
               {[
                 ['Raison sociale', COMPANY_INFO.fullName],
                 ['Forme juridique', COMPANY_INFO.legalForm],
@@ -117,7 +117,7 @@ export function AboutView({ mode, onNavigate }: AboutViewProps) {
 
           {/* Notre Entreprise & Notre Matériel */}
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            <div className="lg:col-span-6 bg-white border border-slate-200 rounded-lg p-6 sm:p-8 flex flex-col justify-between">
+            <div className="lg:col-span-6 card p-6 sm:p-8 flex flex-col justify-between">
               <div>
                 <p className="text-xs font-semibold text-amber-700 tracking-wide">
                   03. Notre Entreprise
@@ -145,7 +145,7 @@ export function AboutView({ mode, onNavigate }: AboutViewProps) {
               </div>
             </div>
 
-            <div className="lg:col-span-6 bg-white border border-slate-200 rounded-lg overflow-hidden flex flex-col">
+            <div className="lg:col-span-6 card overflow-hidden flex flex-col">
               <div className="h-56 bg-slate-900">
                 <SafeImage
                   src={IMAGES.materiel}
@@ -177,7 +177,7 @@ export function AboutView({ mode, onNavigate }: AboutViewProps) {
         /* Politique Qualité View */
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-            <div className="lg:col-span-6 bg-white border border-slate-200 rounded-lg p-6 sm:p-8 flex flex-col justify-between">
+            <div className="lg:col-span-6 card p-6 sm:p-8 flex flex-col justify-between">
               <div>
                 <p className="text-xs font-semibold text-amber-700 tracking-wide">
                   Engagement de la Direction
@@ -226,7 +226,7 @@ export function AboutView({ mode, onNavigate }: AboutViewProps) {
               {QUALITY_PILLARS.map((pillar) => (
                 <div
                   key={pillar.number}
-                  className="bg-white border border-slate-200 rounded-lg p-6"
+                  className="card p-6"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-sm font-bold text-amber-700 tabular-nums">

@@ -217,9 +217,9 @@ export function IsoDiorama({ go, onSelectProject }: IsoDioramaProps) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-[#E8631A]">Diorama interactif</p>
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#E8631A]">Diorama interactif</p>
             <h2 className="mt-4 font-display text-[clamp(2.5rem,6.5vw,5.5rem)] font-extrabold leading-[0.9] tracking-[-0.03em] text-[#0B2E1A]">
-              <MaskLines lines={['Quatre pôles,', <span key="t" className="text-slate-400">un territoire.</span>]} />
+              <MaskLines lines={['Quatre pôles,', <span key="t" className="text-ekds-green">un territoire.</span>]} />
             </h2>
           </div>
           <div role="group" aria-label="Choisir un pôle" className="flex flex-wrap gap-2 lg:col-span-5 lg:justify-end">
@@ -476,9 +476,9 @@ export function IsoDiorama({ go, onSelectProject }: IsoDioramaProps) {
             <AnimatePresence mode="wait">
               {!meta ? (
                 <motion.div key="intro" initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.35 }}>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">Vue d’ensemble</p>
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-600">Vue d’ensemble</p>
                   <p className="mt-2 font-display text-xl font-bold text-[#0B2E1A]">Un interlocuteur unique pour vos ouvrages</p>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  <p className="mt-2 text-sm leading-relaxed text-slate-700">
                     Touchez une zone du territoire ou un pôle pour zoomer, allumer ses points d’intérêt et voir nos réalisations.
                   </p>
                   <div className="mt-4 grid grid-cols-2 gap-2">
@@ -498,19 +498,19 @@ export function IsoDiorama({ go, onSelectProject }: IsoDioramaProps) {
               ) : (
                 <motion.div key={meta.id} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.35 }}>
                   <div className="flex items-center justify-between">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#E8631A]">
+                    <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#E8631A]">
                       Pôle {meta.number} · {zoneProjects.length} réalisation{zoneProjects.length > 1 ? 's' : ''}
                     </p>
                     <button
                       type="button"
                       onClick={() => setZone(null)}
-                      className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[11px] font-medium text-slate-500 hover:text-[#0B2E1A]"
+                      className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[11px] font-medium text-slate-600 hover:text-[#0B2E1A]"
                     >
                       <RotateCcw className="h-3 w-3" aria-hidden="true" /> Vue d’ensemble
                     </button>
                   </div>
                   <p className="mt-2 font-display text-xl font-bold leading-tight text-[#0B2E1A]">{meta.title}</p>
-                  <p className="mt-1 text-sm text-slate-600">{meta.tagline}</p>
+                  <p className="mt-1 text-sm text-slate-700">{meta.tagline}</p>
 
                   <ul className="mt-4 space-y-1.5">
                     {SPOTS[meta.id].map((s) => {

@@ -57,7 +57,7 @@ export function HomeView({ onNavigate, onSelectProject }: HomeViewProps) {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <h2 className="font-display text-[clamp(2.5rem,6.5vw,5.5rem)] font-extrabold leading-[0.9] tracking-[-0.03em] text-[#0B2E1A]">
-              <MaskLines lines={['Réalisations', <span key="m" className="text-slate-400">marquantes.</span>]} />
+              <MaskLines lines={['Réalisations', <span key="m" className="text-ekds-green">marquantes.</span>]} />
             </h2>
             <button
               type="button"
@@ -79,8 +79,8 @@ export function HomeView({ onNavigate, onSelectProject }: HomeViewProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.9, delay: (i % 3) * 0.1, ease: EASE_OUT }}
-                className={`group flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white text-left transition-colors hover:border-[#0B2E1A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8631A] ${
-                  i % 3 === 1 ? 'lg:translate-y-12' : ''
+                className={`group card card-hover flex flex-col overflow-hidden text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8631A] ${
+                  i % 3 === 1 ? 'lg:mt-12 lg:-mb-12' : ''
                 }`}
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0B2E1A]">
@@ -104,13 +104,13 @@ export function HomeView({ onNavigate, onSelectProject }: HomeViewProps) {
                 </div>
                 <div className="flex w-full flex-1 flex-col justify-between p-5">
                   <div>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-slate-600">
                       {project.location} · <span className="font-mono tabular-nums">{project.photoCount} photos</span>
                     </p>
                     <h3 className="mt-2 font-display text-lg font-bold text-[#0B2E1A] transition-colors group-hover:text-[#E8631A]">
                       {project.title}
                     </h3>
-                    {project.subtitle && <p className="mt-1 line-clamp-2 text-sm text-slate-600">{project.subtitle}</p>}
+                    {project.subtitle && <p className="mt-1 line-clamp-2 text-sm text-slate-700">{project.subtitle}</p>}
                   </div>
                   <p className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#0B2E1A]">
                     Consulter le dossier
@@ -136,13 +136,13 @@ export function HomeView({ onNavigate, onSelectProject }: HomeViewProps) {
           </Reveal>
           <div className="flex flex-col justify-between py-2 lg:col-span-6">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-[#E8631A]">Politique qualité & moyens matériels</p>
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#E8631A]">Politique qualité & moyens matériels</p>
               <h2 className="mt-4 font-display text-[clamp(2rem,4.5vw,3.5rem)] font-extrabold leading-[0.95] tracking-[-0.02em] text-[#0B2E1A]">
                 <MaskLines lines={['L’exigence d’exécution,', 'l’ambition sous-régionale.']} />
               </h2>
               <Reveal delay={0.1}>
                 <p className="mt-6 text-base leading-relaxed text-slate-700">{COMPANY_INFO.ambitionText}</p>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">{COMPANY_INFO.notreMaterielParagraphs[1]}</p>
+                <p className="mt-3 text-sm leading-relaxed text-slate-700">{COMPANY_INFO.notreMaterielParagraphs[1]}</p>
               </Reveal>
             </div>
             <div className="mt-8 flex flex-wrap gap-3">

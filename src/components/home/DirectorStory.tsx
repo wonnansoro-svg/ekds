@@ -35,7 +35,7 @@ export function DirectorStory({ go }: DirectorStoryProps) {
         {/* Mot du DG */}
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-3">
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-[#E8631A]">Mot du Directeur Général</p>
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#E8631A]">Mot du Directeur Général</p>
             <motion.span
               aria-hidden="true"
               className="mt-6 block origin-left font-display text-[9rem] font-extrabold leading-[0.6] text-[#E8631A]"
@@ -52,7 +52,7 @@ export function DirectorStory({ go }: DirectorStoryProps) {
               text={COMPANY_INFO.dgQuote}
               className="font-display text-[clamp(1.75rem,3.8vw,3.5rem)] font-bold leading-[1.1] tracking-[-0.02em]"
             />
-            <p className="mt-8 font-mono text-xs uppercase tracking-[0.2em] text-slate-400">— La Direction Générale, {COMPANY_INFO.shortName}</p>
+            <p className="mt-8 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-slate-300">— La Direction Générale, {COMPANY_INFO.shortName}</p>
           </div>
         </div>
 
@@ -70,7 +70,7 @@ export function DirectorStory({ go }: DirectorStoryProps) {
               <p className="font-display text-4xl font-extrabold text-[#F7F9F5] sm:text-5xl">
                 <Counter value={k.value} pad={k.pad} suffix={k.suffix} />
               </p>
-              <p className="mt-2 flex items-center gap-2 text-xs text-slate-400">
+              <p className="mt-2 flex items-center gap-2 text-xs text-slate-300">
                 <motion.span
                   className="inline-block h-1.5 w-1.5 rounded-full bg-[#E8631A]"
                   animate={{ opacity: [1, 0.3, 1] }}
@@ -86,9 +86,9 @@ export function DirectorStory({ go }: DirectorStoryProps) {
         <div className="mt-24 lg:mt-32">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <h2 className="font-display text-[clamp(2.5rem,6.5vw,5.5rem)] font-extrabold leading-[0.9] tracking-[-0.03em]">
-              <MaskLines lines={['De Korhogo', <span key="n" className="text-slate-500">à la nation.</span>]} />
+              <MaskLines lines={['De Korhogo', <span key="n" className="text-ekds-green-light">à la nation.</span>]} />
             </h2>
-            <p className="max-w-sm text-sm leading-relaxed text-slate-400">{COMPANY_INFO.historiqueParagraphs[2]}</p>
+            <p className="max-w-sm text-sm leading-relaxed text-slate-300">{COMPANY_INFO.historiqueParagraphs[2]}</p>
           </div>
 
           <div ref={timelineRef} className="relative mt-14">
@@ -114,12 +114,12 @@ export function DirectorStory({ go }: DirectorStoryProps) {
                     {m.year}
                   </p>
                   <div className="mt-4 border-l-2 border-[#E8631A] pl-4">
-                    <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-300">
                       Étape {String(i + 1).padStart(2, '0')}
                       {i < MILESTONES.length - 1 && <span className="ml-2 text-[#E8631A]">→</span>}
                     </p>
                     <h3 className="mt-1 font-display text-xl font-bold">{m.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-400">{m.detail}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-300">{m.detail}</p>
                   </div>
                 </motion.li>
               ))}
