@@ -4,6 +4,7 @@
  */
 
 import { useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { AboutView } from './components/AboutView';
 import { ContactView } from './components/ContactView';
 import { Footer } from './components/Footer';
@@ -39,6 +40,7 @@ export default function App() {
     page === 'aep';
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       <Header activePage={activePage} onNavigate={handleNavigate} />
 
@@ -79,5 +81,6 @@ export default function App() {
         onRequestQuote={handleRequestQuoteFromProject}
       />
     </div>
+    </MotionConfig>
   );
 }

@@ -2,11 +2,12 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import {
   COMPANY_INFO,
   IMAGES,
-  MILESTONES,
   PageId,
   QUALITY_PILLARS,
 } from '../data/ekdsData';
 import { SafeImage } from './SafeImage';
+import { Reveal } from './fx';
+import { DirectorStory } from './home/DirectorStory';
 
 interface AboutViewProps {
   mode: 'nous-connaitre' | 'politique-qualite';
@@ -74,10 +75,11 @@ export function AboutView({ mode, onNavigate }: AboutViewProps) {
       </section>
 
       {mode === 'nous-connaitre' ? (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
+        <>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
           {/* Historique & Gouvernance */}
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-7 space-y-5">
+            <Reveal className="lg:col-span-7 space-y-5">
               <p className="text-xs font-semibold text-amber-700 tracking-wide">
                 01. Historique & Gouvernance
               </p>
@@ -89,42 +91,29 @@ export function AboutView({ mode, onNavigate }: AboutViewProps) {
                   <p key={idx}>{para}</p>
                 ))}
               </div>
-            </div>
+            </Reveal>
 
-            <div className="lg:col-span-5 bg-white border border-slate-200 rounded-lg p-6 divide-y divide-slate-200">
-              {MILESTONES.map((item) => (
-                <div key={item.year} className="py-4 first:pt-0 last:pb-0">
-                  <div className="flex items-center gap-3">
-                    <span className="font-mono text-lg font-bold text-amber-700 tabular-nums">
-                      {item.year}
-                    </span>
-                    <span aria-hidden="true" className="text-slate-300">
-                      ·
-                    </span>
-                    <h3 className="font-display text-base font-bold text-slate-900">
-                      {item.title}
-                    </h3>
-                  </div>
-                  <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
-                    {item.detail}
-                  </p>
+            <Reveal delay={0.1} x={40} y={0} className="lg:col-span-5 bg-white border border-slate-200 rounded-lg p-6 divide-y divide-slate-200">
+              {[
+                ['Raison sociale', COMPANY_INFO.fullName],
+                ['Forme juridique', COMPANY_INFO.legalForm],
+                ['Création', `${COMPANY_INFO.foundedYear} · Korhogo`],
+                ['Siège social', 'Korhogo Commerce'],
+                ['Direction Générale', 'Deux Plateaux-Vallon, Cocody — Abidjan'],
+              ].map(([k, v]) => (
+                <div key={k} className="py-3 first:pt-0 last:pb-0">
+                  <p className="text-xs text-slate-500">{k}</p>
+                  <p className="font-semibold text-slate-900 mt-0.5">{v}</p>
                 </div>
               ))}
-            </div>
+            </Reveal>
           </section>
+        </div>
 
-          {/* Mot du Directeur Général */}
-          <section className="bg-slate-900 text-white rounded-lg p-8 sm:p-10">
-            <p className="text-xs font-semibold text-amber-400 tracking-wide">
-              02. Mot du Directeur Général
-            </p>
-            <blockquote className="font-display text-xl sm:text-2xl font-semibold text-white leading-snug mt-4 max-w-4xl text-balance">
-              « {COMPANY_INFO.dgQuote} »
-            </blockquote>
-            <p className="text-sm text-slate-300 mt-5 max-w-3xl leading-relaxed">
-              Aujourd’hui, cette vision fondatrice s’illustre sur le terrain par des routes bitumées, des édifices judiciaires, des usines agro-industrielles, des cités d’habitation et des réseaux d’eau potable et d’électricité bâtis par une expertise ivoirienne reconnue.
-            </p>
-          </section>
+        {/* 02. Mot du Directeur Général & jalons — section cinétique */}
+        <DirectorStory />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
 
           {/* Notre Entreprise & Notre Matériel */}
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
@@ -183,6 +172,7 @@ export function AboutView({ mode, onNavigate }: AboutViewProps) {
             </div>
           </section>
         </div>
+        </>
       ) : (
         /* Politique Qualité View */
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">

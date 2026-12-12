@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion, useScroll, useSpring } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import { PageId } from '../data/ekdsData';
 
@@ -9,6 +10,8 @@ interface HeaderProps {
 
 export function Header({ activePage, onNavigate }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 40, restDelta: 0.001 });
 
   const handleNav = (page: PageId) => {
     onNavigate(page);
@@ -130,6 +133,13 @@ export function Header({ activePage, onNavigate }: HeaderProps) {
           </button>
         </div>
       </div>
+
+      {/* Progression de lecture */}
+      <motion.div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-[#D97706]"
+        style={{ scaleX: progress }}
+      />
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
