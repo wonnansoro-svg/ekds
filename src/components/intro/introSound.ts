@@ -3,7 +3,8 @@
  *  1. souffle montant (bruit filtré)   0,00 s → 0,90 s
  *  2. impact grave à l'atterrissage    0,90 s
  *  3. carillon ascendant (do-mi-sol-do) 1,15 s → 2,8 s
- * Doit être appelée depuis un geste utilisateur (clic), sinon le navigateur bloque le son.
+ * Les navigateurs peuvent bloquer le son tant que le visiteur n'a pas interagi avec le site :
+ * dans ce cas l'animation se joue en silence (pas de son décalé plus tard).
  */
 export function playIntroSound(): void {
   const AC: typeof AudioContext | undefined =
@@ -11,6 +12,10 @@ export function playIntroSound(): void {
   if (!AC) return;
 
   const ctx = new AC();
+  if (ctx.state !== 'running') {
+    void ctx.close();
+    return;
+  }
   const master = ctx.createGain();
   master.gain.value = 0.5;
   master.connect(ctx.destination);

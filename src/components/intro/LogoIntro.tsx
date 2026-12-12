@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { Volume2, VolumeX } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
 import { EASE_OUT } from '../fx';
 import { playIntroSound } from './introSound';
 
@@ -21,19 +20,13 @@ interface LogoIntroProps {
 }
 
 export function LogoIntro({ onReveal, onDone }: LogoIntroProps) {
-  const [stage, setStage] = useState<'gate' | 'play' | 'exit'>('gate');
+  const [stage, setStage] = useState<'play' | 'exit'>('play');
   const reduce = useReducedMotion();
   const timer = useRef<number | undefined>(undefined);
-  const enterBtn = useRef<HTMLButtonElement>(null);
 
+  // L'animation démarre dès l'arrivée sur le site.
   useEffect(() => {
-    enterBtn.current?.focus();
-    return () => window.clearTimeout(timer.current);
-  }, []);
-
-  const start = (withSound: boolean) => {
-    if (withSound) playIntroSound();
-    setStage('play');
+    playIntroSound();
     timer.current = window.setTimeout(
       () => {
         setStage('exit');
@@ -41,7 +34,9 @@ export function LogoIntro({ onReveal, onDone }: LogoIntroProps) {
       },
       (reduce ? 0.8 : PLAY_DURATION) * 1000,
     );
-  };
+    return () => window.clearTimeout(timer.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const exiting = stage === 'exit';
   const curtain = (delay: number) => ({
@@ -57,54 +52,7 @@ export function LogoIntro({ onReveal, onDone }: LogoIntroProps) {
       <motion.div className="absolute inset-0" style={{ background: GREEN }} {...curtain(0.08)} />
 
       <motion.div className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden bg-white px-6" {...curtain(0)}>
-        <AnimatePresence mode="wait">
-          {stage === 'gate' ? (
-            <motion.div
-              key="gate"
-              className="flex flex-col items-center text-center"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.5, ease: EASE_OUT }}
-            >
-              <div className="relative grid h-40 w-40 place-items-center">
-                <motion.span
-                  className="absolute inset-0 rounded-full border-2"
-                  style={{ borderColor: GREEN }}
-                  animate={{ scale: [1, 1.12, 1], opacity: [0.9, 0.3, 0.9] }}
-                  transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-                />
-                <span className="absolute inset-3 rounded-full border" style={{ borderColor: ORANGE }} />
-                <span className="font-display text-3xl font-extrabold tracking-tight" style={{ color: INK }}>
-                  EKD’S
-                </span>
-              </div>
-              <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.25em]" style={{ color: GREEN }}>
-                Entreprise Koné Daouda Soukpafolo Nouvelle
-              </p>
-              <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row">
-                <button
-                  ref={enterBtn}
-                  type="button"
-                  onClick={() => start(true)}
-                  className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-4"
-                  style={{ background: ORANGE, outlineColor: GREEN }}
-                >
-                  <Volume2 className="h-4 w-4" aria-hidden="true" />
-                  Entrer sur le site
-                </button>
-                <button
-                  type="button"
-                  onClick={() => start(false)}
-                  className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium text-slate-500 hover:text-slate-800"
-                >
-                  <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
-                  Entrer sans le son
-                </button>
-              </div>
-            </motion.div>
-          ) : (
-            <motion.div key="play" className="flex flex-col items-center text-center" animate={{ opacity: exiting ? 0 : 1 }} transition={{ duration: 0.3 }}>
+            <motion.div className="flex flex-col items-center text-center" animate={{ opacity: exiting ? 0 : 1 }} transition={{ duration: 0.3 }}>
               <div className="relative w-[min(72vw,360px)]">
                 {/* Ondes de choc à l'impact */}
                 {[GREEN, ORANGE].map((c, i) => (
@@ -206,9 +154,7 @@ export function LogoIntro({ onReveal, onDone }: LogoIntroProps) {
               >
                 Passer l’intro
               </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        </motion.div>
       </motion.div>
     </div>
   );
