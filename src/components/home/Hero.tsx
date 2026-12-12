@@ -28,7 +28,7 @@ export function Hero({ go }: HeroProps) {
   return (
     <section
       ref={ref}
-      className="relative isolate flex min-h-[600px] h-[calc(100svh-4rem)] flex-col overflow-hidden bg-[#0F172A] text-[#F8FAFC]"
+      className="relative isolate flex min-h-[600px] h-[calc(100svh-4rem)] flex-col overflow-hidden bg-[#0B2E1A] text-[#F7F9F5]"
     >
       {/* Image en parallaxe */}
       <motion.div className="absolute inset-0 -z-10 will-change-transform" style={{ y: imgY, scale: imgScale }}>
@@ -39,10 +39,10 @@ export function Hero({ go }: HeroProps) {
           className="h-full w-full object-cover opacity-50"
         />
       </motion.div>
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0F172A] via-[#0F172A]/70 to-[#0F172A]/30" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0B2E1A] via-[#0B2E1A]/70 to-[#0B2E1A]/30" />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 opacity-[0.07] [background-image:linear-gradient(#F8FAFC_1px,transparent_1px),linear-gradient(90deg,#F8FAFC_1px,transparent_1px)] [background-size:64px_64px]"
+        className="absolute inset-0 -z-10 opacity-[0.07] [background-image:linear-gradient(#F7F9F5_1px,transparent_1px),linear-gradient(90deg,#F7F9F5_1px,transparent_1px)] [background-size:64px_64px]"
       />
 
       <motion.div
@@ -61,7 +61,7 @@ export function Hero({ go }: HeroProps) {
             lines={[
               'Bâtir',
               'la Côte',
-              <span key="ci" className="text-[#D97706]">
+              <span key="ci" className="text-[#E8631A]">
                 d’Ivoire.
               </span>,
             ]}
@@ -78,7 +78,7 @@ export function Hero({ go }: HeroProps) {
             <button
               type="button"
               onClick={() => go('tp')}
-              className="group inline-flex items-center gap-2 rounded-md bg-[#D97706] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-amber-500"
+              className="group inline-flex items-center gap-2 rounded-md bg-[#E8631A] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-amber-500"
             >
               Découvrir nos réalisations
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />

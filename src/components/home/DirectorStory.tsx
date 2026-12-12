@@ -30,15 +30,15 @@ export function DirectorStory({ go }: DirectorStoryProps) {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-[#0F172A] py-20 text-[#F8FAFC] lg:py-32">
+    <section className="relative overflow-hidden bg-[#0B2E1A] py-20 text-[#F7F9F5] lg:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Mot du DG */}
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-3">
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-[#D97706]">Mot du Directeur Général</p>
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-[#E8631A]">Mot du Directeur Général</p>
             <motion.span
               aria-hidden="true"
-              className="mt-6 block origin-left font-display text-[9rem] font-extrabold leading-[0.6] text-[#D97706]"
+              className="mt-6 block origin-left font-display text-[9rem] font-extrabold leading-[0.6] text-[#E8631A]"
               initial={{ scale: 0.4, opacity: 0, rotate: -12 }}
               whileInView={{ scale: 1, opacity: 1, rotate: 0 }}
               viewport={{ once: true }}
@@ -61,18 +61,18 @@ export function DirectorStory({ go }: DirectorStoryProps) {
           {indicators.map((k, i) => (
             <motion.div
               key={k.label}
-              className="bg-[#0F172A] p-5 sm:p-6"
+              className="bg-[#0B2E1A] p-5 sm:p-6"
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.5 }}
               transition={{ duration: 0.7, delay: i * 0.08, ease: EASE_OUT }}
             >
-              <p className="font-display text-4xl font-extrabold text-[#F8FAFC] sm:text-5xl">
+              <p className="font-display text-4xl font-extrabold text-[#F7F9F5] sm:text-5xl">
                 <Counter value={k.value} pad={k.pad} suffix={k.suffix} />
               </p>
               <p className="mt-2 flex items-center gap-2 text-xs text-slate-400">
                 <motion.span
-                  className="inline-block h-1.5 w-1.5 rounded-full bg-[#D97706]"
+                  className="inline-block h-1.5 w-1.5 rounded-full bg-[#E8631A]"
                   animate={{ opacity: [1, 0.3, 1] }}
                   transition={{ duration: 2, repeat: Infinity, delay: i * 0.3 }}
                 />
@@ -93,7 +93,7 @@ export function DirectorStory({ go }: DirectorStoryProps) {
 
           <div ref={timelineRef} className="relative mt-14">
             <div className="absolute left-0 right-0 top-[3.25rem] hidden h-px bg-slate-800 lg:block" aria-hidden="true">
-              <motion.div className="h-full origin-left bg-[#D97706]" style={{ scaleX: lineScale }} />
+              <motion.div className="h-full origin-left bg-[#E8631A]" style={{ scaleX: lineScale }} />
             </div>
 
             <ol className="grid gap-12 lg:grid-cols-3 lg:gap-8">
@@ -108,15 +108,15 @@ export function DirectorStory({ go }: DirectorStoryProps) {
                 >
                   <p
                     className={`font-display text-[clamp(4.5rem,10vw,8.5rem)] font-extrabold leading-none tracking-[-0.05em] ${
-                      i === MILESTONES.length - 1 ? 'text-[#D97706]' : 'text-transparent [-webkit-text-stroke:1.5px_#F8FAFC]'
+                      i === MILESTONES.length - 1 ? 'text-[#E8631A]' : 'text-transparent [-webkit-text-stroke:1.5px_#F7F9F5]'
                     }`}
                   >
                     {m.year}
                   </p>
-                  <div className="mt-4 border-l-2 border-[#D97706] pl-4">
+                  <div className="mt-4 border-l-2 border-[#E8631A] pl-4">
                     <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400">
                       Étape {String(i + 1).padStart(2, '0')}
-                      {i < MILESTONES.length - 1 && <span className="ml-2 text-[#D97706]">→</span>}
+                      {i < MILESTONES.length - 1 && <span className="ml-2 text-[#E8631A]">→</span>}
                     </p>
                     <h3 className="mt-1 font-display text-xl font-bold">{m.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-slate-400">{m.detail}</p>
@@ -132,7 +132,7 @@ export function DirectorStory({ go }: DirectorStoryProps) {
             <button
               type="button"
               onClick={() => go('nous-connaitre')}
-              className="group inline-flex items-center gap-2 rounded-md bg-[#D97706] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-amber-500"
+              className="group inline-flex items-center gap-2 rounded-md bg-[#E8631A] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-amber-500"
             >
               Nous connaître & voir notre matériel
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />

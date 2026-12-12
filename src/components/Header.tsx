@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, useScroll, useSpring } from 'motion/react';
 import { Menu, X } from 'lucide-react';
+import { LOGO_SRC } from './intro/LogoIntro';
 import { PageId } from '../data/ekdsData';
 
 interface HeaderProps {
@@ -23,7 +24,7 @@ export function Header({ activePage, onNavigate }: HeaderProps) {
   const isEnergyActive = activePage === 'electricite' || activePage === 'aep';
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <header className="sticky top-0 z-40 bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single-line brand wordmark */}
         <button
@@ -31,21 +32,16 @@ export function Header({ activePage, onNavigate }: HeaderProps) {
           onClick={() => handleNav('accueil')}
           className="flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-600 rounded"
         >
-          <svg
-            width="28"
-            height="28"
-            viewBox="0 0 32 32"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
+          <img
+            src={LOGO_SRC}
+            alt=""
             aria-hidden="true"
-            className="shrink-0"
-          >
-            <rect width="32" height="32" rx="4" fill="#0F172A" />
-            <path d="M7 23V9H15.5V12.2H10.6V14.4H14.8V17.4H10.6V19.8H15.8V23H7Z" fill="#F8FAFC" />
-            <path d="M18 9H21.6V14.9L25.4 9H29.4L24.8 15.6L29.6 23H25.5L21.6 16.9V23H18V9Z" fill="#D97706" />
-          </svg>
+            width={61}
+            height={48}
+            className="h-12 w-auto shrink-0 mix-blend-multiply"
+          />
           <span className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0">
-            EKDS Nouvelle
+            EKDS <span className="text-ekds-green">Nouvelle</span>
           </span>
         </button>
 
@@ -137,7 +133,7 @@ export function Header({ activePage, onNavigate }: HeaderProps) {
       {/* Progression de lecture */}
       <motion.div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-[#D97706]"
+        className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-gradient-to-r from-ekds-orange to-ekds-green"
         style={{ scaleX: progress }}
       />
 

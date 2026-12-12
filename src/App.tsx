@@ -12,9 +12,24 @@ import { Header } from './components/Header';
 import { HomeView } from './components/HomeView';
 import { ProjectLightbox } from './components/ProjectLightbox';
 import { SectorsView } from './components/SectorsView';
+import { LogoIntro } from './components/intro/LogoIntro';
 import { PageId, ProjectItem, SectorCategory } from './data/ekdsData';
 
+const INTRO_KEY = 'ekds-intro-vue';
+
+function introAlreadySeen(): boolean {
+  try {
+    return sessionStorage.getItem(INTRO_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
 export default function App() {
+  // 'intro' : logo seul · 'revealing' : site monté sous le rideau · 'done' : intro retirée
+  const [introPhase, setIntroPhase] = useState<'intro' | 'revealing' | 'done'>(() =>
+    introAlreadySeen() ? 'done' : 'intro',
+  );
   const [activePage, setActivePage] = useState<PageId>('accueil');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [quoteProject, setQuoteProject] = useState<ProjectItem | null>(null);
@@ -41,6 +56,20 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+    {introPhase !== 'done' && (
+      <LogoIntro
+        onReveal={() => {
+          setIntroPhase('revealing');
+          try {
+            sessionStorage.setItem(INTRO_KEY, '1');
+          } catch {
+            /* stockage indisponible : l'intro sera rejouée, sans gravité */
+          }
+        }}
+        onDone={() => setIntroPhase('done')}
+      />
+    )}
+    {introPhase !== 'intro' && (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       <Header activePage={activePage} onNavigate={handleNavigate} />
 
@@ -81,6 +110,7 @@ export default function App() {
         onRequestQuote={handleRequestQuoteFromProject}
       />
     </div>
+    )}
     </MotionConfig>
   );
 }

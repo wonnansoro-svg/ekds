@@ -1,4 +1,5 @@
 import { COMPANY_INFO, OFFICES, PageId } from '../data/ekdsData';
+import { LOGO_SRC } from './intro/LogoIntro';
 
 interface FooterProps {
   onNavigate: (page: PageId) => void;
@@ -16,6 +17,13 @@ export function Footer({ onNavigate }: FooterProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800/80">
           {/* Identity */}
           <div className="lg:col-span-4 space-y-4">
+            <img
+              src={LOGO_SRC}
+              alt="Logo EKDS Nouvelle"
+              width={120}
+              height={95}
+              className="h-24 w-auto rounded-xl bg-white p-2"
+            />
             <div>
               <p className="font-display text-xl font-bold text-white tracking-tight">
                 {COMPANY_INFO.shortName}

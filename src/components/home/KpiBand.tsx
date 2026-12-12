@@ -30,7 +30,7 @@ export function KpiBand() {
 
   return (
     <section aria-label="Chiffres clés">
-      <div className="bg-[#F8FAFC]">
+      <div className="bg-[#F7F9F5]">
         <div className="mx-auto grid max-w-7xl grid-cols-2 px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
           {kpis.map((k, i) => (
             <Reveal
@@ -40,10 +40,10 @@ export function KpiBand() {
                 i > 1 ? 'border-t lg:border-t-0' : ''
               } ${i === 2 ? 'lg:border-l lg:pl-6' : ''} ${i > 0 ? 'lg:px-6' : ''}`}
             >
-              <p className="font-display text-[clamp(2.5rem,6vw,4.75rem)] font-extrabold leading-none tracking-tight text-[#0F172A]">
+              <p className="font-display text-[clamp(2.5rem,6vw,4.75rem)] font-extrabold leading-none tracking-tight text-[#0B2E1A]">
                 <Counter value={k.value} from={k.from ?? 0} pad={k.pad} suffix={k.suffix} />
               </p>
-              <p className="mt-3 text-sm font-semibold text-[#0F172A]">{k.label}</p>
+              <p className="mt-3 text-sm font-semibold text-[#0B2E1A]">{k.label}</p>
               <p className="mt-1 text-xs text-slate-500">{k.sub}</p>
             </Reveal>
           ))}
@@ -51,7 +51,7 @@ export function KpiBand() {
       </div>
 
       <Marquee
-        className="bg-[#D97706] font-display text-[clamp(1.25rem,3vw,2.25rem)] font-extrabold uppercase tracking-tight text-[#0F172A]"
+        className="bg-[#E8631A] font-display text-[clamp(1.25rem,3vw,2.25rem)] font-extrabold uppercase tracking-tight text-[#0B2E1A]"
         items={['Bâtiment', 'Travaux Publics', 'Électricité', 'Adduction d’Eau Potable', `${years} ans d’expertise`]}
       />
       <Marquee

@@ -54,15 +54,15 @@ export function NationalReach({ onSelectProject }: NationalReachProps) {
   const arc = `M${hq[0]} ${hq[1]} Q${(hq[0] + cx) / 2 + 40} ${(hq[1] + cy) / 2} ${cx} ${cy}`;
 
   return (
-    <section className="relative overflow-hidden bg-[#0F172A] py-20 text-[#F8FAFC] lg:py-28">
+    <section className="relative overflow-hidden bg-[#0B2E1A] py-20 text-[#F7F9F5] lg:py-28">
       <div
         aria-hidden="true"
-        className="absolute inset-0 opacity-[0.06] [background-image:radial-gradient(#F8FAFC_1px,transparent_1px)] [background-size:22px_22px]"
+        className="absolute inset-0 opacity-[0.06] [background-image:radial-gradient(#F7F9F5_1px,transparent_1px)] [background-size:22px_22px]"
       />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <h2 className="font-display text-[clamp(2.5rem,6.5vw,5.5rem)] font-extrabold leading-[0.9] tracking-[-0.03em] lg:col-span-8">
-            <MaskLines lines={['Rayonnement', <span key="n" className="text-[#D97706]">national.</span>]} />
+            <MaskLines lines={['Rayonnement', <span key="n" className="text-[#E8631A]">national.</span>]} />
           </h2>
           <p className="max-w-sm text-sm leading-relaxed text-slate-400 lg:col-span-4">
             Côte d’Ivoire — sélectionnez une localité pour afficher les ouvrages livrés par EKDS Nouvelle, depuis notre siège de Korhogo.
@@ -78,7 +78,7 @@ export function NationalReach({ onSelectProject }: NationalReachProps) {
             </div>
             <svg viewBox="-60 -10 420 360" className="mt-2 h-auto w-full" role="group" aria-label="Carte des localités d’intervention">
               {/* Graticule */}
-              <g stroke="#1E293B" strokeWidth={0.6}>
+              <g stroke="#183A26" strokeWidth={0.6}>
                 {[5, 6, 7, 8, 9, 10].map((la) => (
                   <line key={la} x1={-60} x2={360} y1={proj(0, la)[1]} y2={proj(0, la)[1]} />
                 ))}
@@ -86,8 +86,8 @@ export function NationalReach({ onSelectProject }: NationalReachProps) {
                   <line key={lo} y1={-10} y2={350} x1={proj(lo, 0)[0]} x2={proj(lo, 0)[0]} />
                 ))}
               </g>
-              <path d={OUTLINE_D} fill="#1E293B" stroke="#475569" strokeWidth={1.2} strokeLinejoin="round" />
-              <text x={160} y={345} textAnchor="middle" fontSize={8} fill="#475569" fontFamily="JetBrains Mono, monospace" letterSpacing={3}>
+              <path d={OUTLINE_D} fill="#183A26" stroke="#4B5D50" strokeWidth={1.2} strokeLinejoin="round" />
+              <text x={160} y={345} textAnchor="middle" fontSize={8} fill="#4B5D50" fontFamily="JetBrains Mono, monospace" letterSpacing={3}>
                 GOLFE DE GUINÉE
               </text>
 
@@ -99,7 +99,7 @@ export function NationalReach({ onSelectProject }: NationalReachProps) {
                     key={c.id}
                     d={`M${hq[0]} ${hq[1]} Q${(hq[0] + x) / 2 + 40} ${(hq[1] + y) / 2} ${x} ${y}`}
                     fill="none"
-                    stroke="#334155"
+                    stroke="#37473B"
                     strokeWidth={0.8}
                     strokeDasharray="3 4"
                   />
@@ -110,7 +110,7 @@ export function NationalReach({ onSelectProject }: NationalReachProps) {
                   key={city.id}
                   d={arc}
                   fill="none"
-                  stroke="#D97706"
+                  stroke="#E8631A"
                   strokeWidth={1.8}
                   initial={{ pathLength: 0 }}
                   animate={{ pathLength: 1 }}
@@ -138,7 +138,7 @@ export function NationalReach({ onSelectProject }: NationalReachProps) {
                         cy={y}
                         r={6}
                         fill="none"
-                        stroke="#D97706"
+                        stroke="#E8631A"
                         strokeWidth={1.5}
                         initial={{ scale: 1, opacity: 0.9 }}
                         animate={{ scale: 3.2, opacity: 0 }}
@@ -151,8 +151,8 @@ export function NationalReach({ onSelectProject }: NationalReachProps) {
                       cx={x}
                       cy={y}
                       r={selected ? 6 : 4}
-                      fill={selected ? '#D97706' : c.role ? '#F8FAFC' : '#94A3B8'}
-                      stroke="#0F172A"
+                      fill={selected ? '#E8631A' : c.role ? '#F7F9F5' : '#8FA294'}
+                      stroke="#0B2E1A"
                       strokeWidth={2}
                     />
                     <text
@@ -161,7 +161,7 @@ export function NationalReach({ onSelectProject }: NationalReachProps) {
                       textAnchor={c.label.anchor}
                       fontSize={selected ? 12 : 10}
                       fontWeight={selected ? 700 : 500}
-                      fill={selected ? '#F8FAFC' : '#94A3B8'}
+                      fill={selected ? '#F7F9F5' : '#8FA294'}
                       fontFamily="DM Sans, sans-serif"
                     >
                       {c.name}
@@ -182,7 +182,7 @@ export function NationalReach({ onSelectProject }: NationalReachProps) {
                   aria-pressed={c.id === cityId}
                   onClick={() => setCityId(c.id)}
                   className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
-                    c.id === cityId ? 'bg-[#D97706] text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white'
+                    c.id === cityId ? 'bg-[#E8631A] text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white'
                   }`}
                 >
                   {c.name}
@@ -198,7 +198,7 @@ export function NationalReach({ onSelectProject }: NationalReachProps) {
               <div className="mt-6 grid grid-cols-2 gap-4">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">Projets livrés</p>
-                  <p className="mt-1 font-display text-6xl font-extrabold leading-none text-[#F8FAFC]">
+                  <p className="mt-1 font-display text-6xl font-extrabold leading-none text-[#F7F9F5]">
                     <Counter value={projects.length} pad={2} duration={0.9} />
                   </p>
                 </div>

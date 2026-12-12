@@ -5,6 +5,38 @@
   --font-sans: "DM Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
+  /* Charte EKDS Nouvelle — couleurs du logo */
+  --color-ekds-green: #1F8B3B;   /* anneau et lettrage du logo */
+  --color-ekds-orange: #E8631A;  /* carte de la Côte d'Ivoire */
+  --color-ekds-ink: #0B2E1A;     /* vert profond pour les fonds sombres */
+  --color-ekds-paper: #F7F9F5;   /* blanc légèrement teinté */
+
+  /* « amber » = orange du logo (utilisé par toutes les pages) */
+  --color-amber-50: #FFF4EC;
+  --color-amber-100: #FFE4D1;
+  --color-amber-200: #FFC7A1;
+  --color-amber-300: #FFA26A;
+  --color-amber-400: #F8934F;
+  --color-amber-500: #F47A2E;
+  --color-amber-600: #E8631A;
+  --color-amber-700: #C04E10;
+  --color-amber-800: #9A3F10;
+  --color-amber-900: #7C3412;
+  --color-amber-950: #431907;
+
+  /* « slate » = neutres teintés de vert, fonds sombres vert profond */
+  --color-slate-50: #F7F9F5;
+  --color-slate-100: #EBF0EB;
+  --color-slate-200: #D9E2DA;
+  --color-slate-300: #BCCABF;
+  --color-slate-400: #8FA294;
+  --color-slate-500: #66796B;
+  --color-slate-600: #4B5D50;
+  --color-slate-700: #37473B;
+  --color-slate-800: #183A26;
+  --color-slate-900: #0B2E1A;
+  --color-slate-950: #072213;
+
   --animate-marquee: marquee 38s linear infinite;
   --animate-marquee-reverse: marquee-reverse 46s linear infinite;
 

@@ -98,13 +98,13 @@ function DraftPanel({ ouvrage }: { ouvrage: Ouvrage }) {
   const { Schematic } = ouvrage;
 
   return (
-    <div className="relative flex flex-col overflow-hidden rounded-lg border border-slate-300 bg-white shadow-[0_1px_0_#0F172A0D,0_24px_48px_-24px_#0F172A40]">
+    <div className="relative flex flex-col overflow-hidden rounded-lg border border-slate-300 bg-white shadow-[0_1px_0_#0B2E1A0D,0_24px_48px_-24px_#0B2E1A40]">
       <div className="flex items-center justify-between border-b border-slate-200 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">
         <span>Planche {ouvrage.plate}/04 · {ouvrage.kind}</span>
         <span className="hidden sm:inline">Schéma de principe</span>
       </div>
 
-      <div className="relative [background-image:linear-gradient(#E2E8F0_1px,transparent_1px),linear-gradient(90deg,#E2E8F0_1px,transparent_1px)] [background-size:20px_20px]">
+      <div className="relative [background-image:linear-gradient(#D9E2DA_1px,transparent_1px),linear-gradient(90deg,#D9E2DA_1px,transparent_1px)] [background-size:20px_20px]">
         <div className="relative w-full">
           <div className="relative w-full" style={{ aspectRatio: '480 / 320' }}>
             <svg key={ouvrage.id} viewBox="0 0 480 320" className="absolute inset-0 h-full w-full" role="img" aria-label={`Schéma : ${ouvrage.title}`}>
@@ -122,7 +122,7 @@ function DraftPanel({ ouvrage }: { ouvrage: Ouvrage }) {
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ delay: 1.1 + i * 0.12, type: 'spring', stiffness: 380, damping: 20 }}
                 className={`absolute -translate-x-1/2 -translate-y-1/2 grid h-8 w-8 place-items-center rounded-full font-mono text-[11px] font-bold ring-4 transition-colors ${
-                  active === h.n ? 'bg-[#D97706] text-white ring-amber-200' : 'bg-[#0F172A] text-white ring-white hover:bg-[#D97706]'
+                  active === h.n ? 'bg-[#E8631A] text-white ring-amber-200' : 'bg-[#0B2E1A] text-white ring-white hover:bg-[#E8631A]'
                 }`}
                 style={{ left: `${(h.x / 480) * 100}%`, top: `${(h.y / 320) * 100}%` }}
               >
@@ -133,18 +133,18 @@ function DraftPanel({ ouvrage }: { ouvrage: Ouvrage }) {
         </div>
       </div>
 
-      <div className="min-h-[76px] border-t border-slate-200 bg-[#F8FAFC] px-4 py-3">
+      <div className="min-h-[76px] border-t border-slate-200 bg-[#F7F9F5] px-4 py-3">
         <AnimatePresence mode="wait">
           {current ? (
             <motion.div key={current.n} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }}>
-              <p className="text-sm font-semibold text-[#0F172A]">
-                <span className="font-mono text-[#D97706]">{current.n}</span> — {current.label}
+              <p className="text-sm font-semibold text-[#0B2E1A]">
+                <span className="font-mono text-[#E8631A]">{current.n}</span> — {current.label}
               </p>
               <p className="mt-0.5 text-xs leading-relaxed text-slate-600">{current.detail}</p>
             </motion.div>
           ) : (
             <motion.p key="hint" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="pt-2 text-xs text-slate-500">
-              Touchez ou survolez les repères <span className="font-mono text-[#0F172A]">01 · 02 · 03</span> pour lire le détail technique.
+              Touchez ou survolez les repères <span className="font-mono text-[#0B2E1A]">01 · 02 · 03</span> pour lire le détail technique.
             </motion.p>
           )}
         </AnimatePresence>
@@ -178,10 +178,10 @@ function Step({
         transition={{ duration: 0.4 }}
         className="max-lg:!opacity-100"
       >
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#D97706]">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#E8631A]">
           Planche {ouvrage.plate} · {ouvrage.place}
         </p>
-        <h3 className="mt-3 font-display text-[clamp(2rem,4vw,3.25rem)] font-extrabold leading-[0.95] tracking-tight text-[#0F172A]">
+        <h3 className="mt-3 font-display text-[clamp(2rem,4vw,3.25rem)] font-extrabold leading-[0.95] tracking-tight text-[#0B2E1A]">
           {ouvrage.title}
         </h3>
         <p className="mt-4 max-w-md text-base leading-relaxed text-slate-600">{ouvrage.lead}</p>
@@ -193,7 +193,7 @@ function Step({
         <ol className="mt-6 space-y-3 border-l border-slate-300 pl-5">
           {ouvrage.hotspots.map((h) => (
             <li key={h.n} className="text-sm text-slate-700">
-              <span className="mr-2 font-mono font-bold text-[#D97706]">{h.n}</span>
+              <span className="mr-2 font-mono font-bold text-[#E8631A]">{h.n}</span>
               {h.label}
             </li>
           ))}
@@ -203,7 +203,7 @@ function Step({
           <button
             type="button"
             onClick={() => onSelectProject(project)}
-            className="group mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F172A] underline decoration-[#D97706] decoration-2 underline-offset-4 hover:text-[#D97706]"
+            className="group mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B2E1A] underline decoration-[#E8631A] decoration-2 underline-offset-4 hover:text-[#E8631A]"
           >
             Consulter le dossier chantier
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
@@ -220,12 +220,12 @@ export function EngineeringStory({ onSelectProject }: { onSelectProject: (p: Pro
   const active = OUVRAGES[activeIdx];
 
   return (
-    <section id="ingenierie" className="relative bg-[#F8FAFC] py-20 lg:py-28">
+    <section id="ingenierie" className="relative bg-[#F7F9F5] py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-[#D97706]">Scrollytelling technique</p>
-            <h2 className="mt-4 font-display text-[clamp(2.5rem,6.5vw,5.5rem)] font-extrabold leading-[0.9] tracking-[-0.03em] text-[#0F172A]">
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-[#E8631A]">Scrollytelling technique</p>
+            <h2 className="mt-4 font-display text-[clamp(2.5rem,6.5vw,5.5rem)] font-extrabold leading-[0.9] tracking-[-0.03em] text-[#0B2E1A]">
               <MaskLines lines={['L’ingénierie EKDS', <span key="d" className="text-slate-400">en détail.</span>]} />
             </h2>
           </div>
@@ -243,7 +243,7 @@ export function EngineeringStory({ onSelectProject }: { onSelectProject: (p: Pro
                   <motion.span
                     key={o.id}
                     className="h-1 flex-1 origin-left rounded-full bg-slate-300"
-                    animate={{ backgroundColor: i <= activeIdx ? '#D97706' : '#CBD5E1' }}
+                    animate={{ backgroundColor: i <= activeIdx ? '#E8631A' : '#BCCABF' }}
                     transition={{ duration: 0.4, ease: EASE_OUT }}
                   />
                 ))}
