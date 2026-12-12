@@ -9,7 +9,7 @@ import {
   Printer,
   Send,
 } from 'lucide-react';
-import { COMPANY_INFO, OFFICES, ProjectItem, QUOTE_RECIPIENT_EMAIL } from '../data/ekdsData';
+import { COMPANY_INFO, OFFICES, ProjectItem, QUOTE_FORM_ALIAS } from '../data/ekdsData';
 import { TransactionReceiptCard } from './TransactionReceiptCard';
 
 interface ContactViewProps {
@@ -141,8 +141,8 @@ export function ContactView({
     setSendState('sending');
     setSendError(null);
     try {
-      // FormSubmit transmet le contenu par courriel à QUOTE_RECIPIENT_EMAIL.
-      const res = await fetch(`https://formsubmit.co/ajax/${QUOTE_RECIPIENT_EMAIL}`, {
+      // FormSubmit transmet le contenu par courriel à l'adresse associée à l'alias.
+      const res = await fetch(`https://formsubmit.co/ajax/${QUOTE_FORM_ALIAS}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
@@ -194,7 +194,7 @@ export function ContactView({
     });
   };
 
-  const mailtoHref = `mailto:${QUOTE_RECIPIENT_EMAIL}?subject=${encodeURIComponent(
+  const mailtoHref = `mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(
     form.subject || 'Contact EKDS Nouvelle'
   )}&body=${encodeURIComponent(
     `Nom : ${form.fullName}\nOrganisation : ${form.organization || '-'}\nTéléphone : ${form.phone}\nBureau souhaité : ${form.office}\nPôle : ${form.sector}\n\n${form.message}`
@@ -429,7 +429,7 @@ export function ContactView({
                         { label: 'Objet', value: submittedData.snapshot.subject },
                         { label: 'Message', value: submittedData.snapshot.message },
                       ]}
-                      footerNote={`Demande envoyée par courriel à ${QUOTE_RECIPIENT_EMAIL}`}
+                      footerNote="Demande transmise par courriel à EKDS Nouvelle"
                     />
 
                     <div className="flex flex-wrap items-center justify-center gap-3">

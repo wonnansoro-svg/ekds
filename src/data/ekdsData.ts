@@ -46,10 +46,12 @@ export const IMAGES = {
 } as const;
 
 /**
- * Adresse qui reçoit les demandes de devis envoyées depuis le formulaire Contacts
- * (via FormSubmit). Adresse de test : à remplacer par l'adresse définitive de l'entreprise.
+ * Alias FormSubmit de l'adresse qui reçoit les demandes de devis du formulaire Contacts.
+ * L'alias masque l'adresse réelle dans le code du site (adresse de test actuellement).
+ * Pour changer de destinataire : activer la nouvelle adresse sur formsubmit.co
+ * et remplacer cet alias par celui reçu par courriel.
  */
-export const QUOTE_RECIPIENT_EMAIL = 'wonnansoroleader@gmail.com';
+export const QUOTE_FORM_ALIAS = 'f2f04418b6727d7027c00d5b4f38d4e9';
 
 export const COMPANY_INFO = {
   shortName: 'EKDS Nouvelle',
